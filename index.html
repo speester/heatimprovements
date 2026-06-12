@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canine Oestrus Frequency Analysis — Singapore Breeding Kennel</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --bg-soft: #161d26;
+    --card: #1c2530;
+    --card-hover: #222d3a;
+    --line: #2a3744;
+    --text: #e6edf3;
+    --text-soft: #9fb0c0;
+    --text-dim: #6b7c8c;
+    --accent: #4dd4ac;
+    --accent-2: #5b9dff;
+    --accent-3: #f0a44a;
+    --danger: #f06b6b;
+    --good: #4dd4ac;
+    --warn: #f0a44a;
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(0,0,0,0.35);
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ---------- Scroll progress bar ---------- */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    z-index: 1000;
+    transition: width 0.1s linear;
+  }
+
+  /* ---------- Navigation ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(15,20,25,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    z-index: 900;
+    transition: transform 0.3s ease;
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-logo {
+    font-weight: 700;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .nav-logo .dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--text-soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--text);
+    background: var(--card);
+  }
+  .nav-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+
+  /* ---------- Layout ---------- */
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  section {
+    padding: 80px 0 40px;
+    scroll-margin-top: 80px;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(77,212,172,0.1);
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 14px; }
+  h3 { font-size: 1.25rem; font-weight: 650; margin-bottom: 10px; }
+  p { color: var(--text-soft); margin-bottom: 14px; }
+  .lead { font-size: 1.1rem; color: var(--text-soft); max-width: 760px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 20%, rgba(91,157,255,0.12), transparent),
+      radial-gradient(ellipse 50% 50% at 85% 70%, rgba(77,212,172,0.12), transparent);
+    z-index: 0;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero h1 { margin-bottom: 22px; max-width: 900px; }
+  .hero h1 .grad {
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+  }
+  .pill b { color: var(--text); }
+
+  /* hero stat cards */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px;
+    transition: transform 0.3s, border-color 0.3s;
+  }
+  .stat-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .stat-num { font-size: 2.2rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .stat-num.blue { color: var(--accent-2); }
+  .stat-num.orange { color: var(--accent-3); }
+  .stat-label { font-size: 0.85rem; color: var(--text-dim); margin-top: 8px; }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Benchmark calculator ---------- */
+  .calc {
+    background: linear-gradient(135deg, var(--card), var(--bg-soft));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+  .calc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .calc label { font-weight: 600; color: var(--text); }
+  .calc input[type=range] {
+    flex: 1;
+    min-width: 200px;
+    -webkit-appearance: none;
+    height: 6px;
+    border-radius: 6px;
+    background: var(--line);
+    outline: none;
+  }
+  .calc input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(77,212,172,0.2);
+    transition: transform 0.15s;
+  }
+  .calc input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  .calc input[type=range]::-moz-range-thumb {
+    width: 22px; height: 22px; border:none;
+    border-radius: 50%; background: var(--accent); cursor: pointer;
+  }
+  .calc-val {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 90px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .calc-result {
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--bg);
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    text-align: center;
+  }
+  .calc-result .big {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent-2);
+    line-height: 1;
+  }
+  .calc-result .sub { color: var(--text-dim); font-size: 0.9rem; margin-top: 6px; }
+  .calc-note { margin-top: 16px; font-size: 0.9rem; color: var(--text-soft); }
+
+  /* gauge */
+  .gauge-wrap { text-align: center; margin-top: 20px; }
+  .gauge-label { font-size: 0.85rem; color: var(--text-dim); margin-top: 10px; }
+  .gauge-pct { font-size: 2rem; font-weight: 800; color: var(--accent-3); }
+
+  /* ---------- Age band cards ---------- */
+  .age-band {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.25s;
+    cursor: default;
+  }
+  .age-band:hover { background: var(--card-hover); transform: translateX(6px); }
+  .age-band .range { font-weight: 700; font-size: 1.05rem; color: var(--text); }
+  .age-band .heats {
+    font-size: 1.8rem; font-weight: 800;
+    background: linear-gradient(120deg,var(--accent),var(--accent-2));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color: transparent;
+    margin: 6px 0;
+  }
+  .age-band .driver { font-size: 0.88rem; color: var(--text-soft); }
+
+  /* ---------- Pie / donut allocation ---------- */
+  .donut-flex { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+  .donut-legend { flex: 1; min-width: 260px; }
+  .legend-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 0; border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .legend-item:hover { opacity: 0.75; }
+  .legend-swatch { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+  .legend-item .pct { margin-left: auto; font-weight: 700; color: var(--text); }
+
+  /* ---------- Master factor table ---------- */
+  .table-controls {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; align-items: center;
+  }
+  .table-controls input {
+    flex: 1; min-width: 220px;
+    background: var(--card); border: 1px solid var(--line);
+    color: var(--text); padding: 12px 16px; border-radius: 10px; font-size: 0.92rem;
+    outline: none;
+  }
+  .table-controls input:focus { border-color: var(--accent); }
+  .sort-btn {
+    background: var(--card); border: 1px solid var(--line); color: var(--text-soft);
+    padding: 10px 16px; border-radius: 10px; cursor: pointer; font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .sort-btn:hover, .sort-btn.active { background: var(--accent); color: #06231b; border-color: var(--accent); font-weight: 600; }
+
+  .factor-list { display: flex; flex-direction: column; gap: 12px; }
+  .factor {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .factor:hover { border-color: var(--accent-2); }
+  .factor-head {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px; cursor: pointer;
+  }
+  .factor-rank {
+    width: 42px; height: 42px; flex-shrink: 0;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.1rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .factor-title { flex: 1; font-weight: 600; font-size: 0.98rem; }
+  .factor-score {
+    text-align: center; flex-shrink: 0;
+  }
+  .factor-score .num { font-size: 1.4rem; font-weight: 800; }
+  .factor-score .lbl { font-size: 0.68rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; }
+  .factor-chevron { color: var(--text-dim); transition: transform 0.3s; flex-shrink: 0; }
+  .factor.open .factor-chevron { transform: rotate(180deg); }
+
+  .factor-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding: 0 20px;
+  }
+  .factor.open .factor-body { max-height: 600px; padding-bottom: 20px; }
+  .metrics {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+    gap: 14px; margin-top: 6px;
+  }
+  .metric .metric-top { display:flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 4px; }
+  .metric .metric-top .name { color: var(--text-dim); }
+  .metric .metric-top .v { color: var(--text); font-weight: 700; }
+  .bar { height: 7px; background: var(--bg); border-radius: 6px; overflow: hidden; }
+  .bar span { display: block; height: 100%; border-radius: 6px; width: 0; transition: width 1s ease; }
+  .improvement {
+    margin-top: 16px; font-size: 0.9rem; color: var(--accent);
+    background: rgba(77,212,172,0.08); padding: 8px 14px; border-radius: 8px;
+    display: inline-block;
+  }
+
+  .prio-badge {
+    font-size: 0.7rem; padding: 3px 9px; border-radius: 20px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+
+  /* ---------- Phase / roadmap ---------- */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 14px; top: 8px; bottom: 8px;
+    width: 2px; background: linear-gradient(var(--accent), var(--accent-2), var(--accent-3));
+  }
+  .phase-group { margin-bottom: 36px; }
+  .phase-header {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 18px; margin-left: -40px;
+  }
+  .phase-marker {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: #06231b;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; flex-shrink: 0; z-index: 1;
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+  .phase-marker.blue { background: var(--accent-2); }
+  .phase-marker.orange { background: var(--accent-3); }
+  .phase-title { font-weight: 700; font-size: 1.2rem; }
+  .roadmap-item {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 12px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .roadmap-item:hover { transform: translateX(6px); border-color: var(--accent); }
+  .roadmap-item .what { font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .roadmap-item .why { font-size: 0.88rem; color: var(--text-soft); }
+  .roadmap-item .success {
+    margin-top: 10px; font-size: 0.85rem; color: var(--accent);
+    padding-top: 10px; border-top: 1px dashed var(--line);
+  }
+  .roadmap-item .success b { color: var(--accent); }
+
+  /* ---------- Callout ---------- */
+  .callout {
+    background: linear-gradient(135deg, rgba(91,157,255,0.1), rgba(77,212,172,0.06));
+    border: 1px solid var(--accent-2);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+  }
+  .callout h3 { color: var(--accent-2); }
+  .key-list { list-style: none; margin-top: 12px; }
+  .key-list li {
+    padding: 10px 0 10px 32px; position: relative; color: var(--text-soft);
+    border-bottom: 1px solid var(--line);
+  }
+  .key-list li:last-child { border-bottom: none; }
+  .key-list li::before {
+    content: '✓'; position: absolute; left: 0; top: 10px;
+    color: var(--accent); font-weight: 800;
+  }
+
+  /* target projection */
+  .target-bars { display: flex; flex-direction: column; gap: 18px; margin-top: 20px; }
+  .tbar-row .tbar-label { display:flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
+  .tbar-track { height: 30px; background: var(--bg); border-radius: 8px; position: relative; overflow: hidden; }
+  .tbar-fill {
+    height: 100%; border-radius: 8px; width: 0;
+    display:flex; align-items: center; padding-left: 12px;
+    font-size: 0.82rem; font-weight: 700; color: #06231b;
+    transition: width 1.2s ease;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 0 60px;
+    margin-top: 40px;
+  }
+  footer p { font-size: 0.85rem; color: var(--text-dim); }
+  .disclaimer {
+    background: var(--bg-soft); border: 1px solid var(--line);
+    border-radius: 12px; padding: 20px; margin-top: 20px;
+    font-size: 0.85rem; color: var(--text-dim);
+  }
+
+  @media (max-width: 820px) {
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .nav-links { display: none; position: absolute; top: 100%; right: 0; left:0;
+      flex-direction: column; background: var(--bg-soft); padding: 16px; border-bottom: 1px solid var(--line); }
+    .nav-links.show { display: flex; }
+    .nav-toggle { display: block; }
+    .factor-title { font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><span class="dot"></span> Canine Oestrus Analysis</div>
+    <button class="nav-toggle" aria-label="menu">☰</button>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#calculator">Benchmark</a>
+      <a href="#age">Age Bands</a>
+      <a href="#fixed">What's Fixed</a>
+      <a href="#factors">Factors</a>
+      <a href="#missing">Missing Heats</a>
+      <a href="#roadmap">Roadmap</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <span class="section-tag">Reproductive Performance Report · Singapore</span>
+    <h1>Canine Oestrus Frequency in a <span class="grad">Large Breeding Kennel</span></h1>
+    <p class="lead">Why a kennel of 150 females isn't 150 metronomes — and how to find the heats you're missing through data, detection, and differential diagnosis rather than folklore.</p>
+
+    <div class="hero-meta">
+      <span class="pill"><b>150</b> breeding females</span>
+      <span class="pill">Current: <b>12–18</b> heats/month</span>
+      <span class="pill">Tropical climate</span>
+      <span class="pill">Mixed breed</span>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">~7</div>
+        <div class="stat-label">months — realistic average interoestrous interval</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num blue">21.4</div>
+        <div class="stat-label">realistic expected heats per month (vs 25 idealised ceiling)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num orange">56–84%</div>
+        <div class="stat-label">of realistic expected heats currently observed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5–11</div>
+        <div class="stat-label">months — typical canine cycle range across breeds</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="wrap reveal">
+    <span class="section-tag">Executive View</span>
+    <h2>The 25-heat ceiling is useful — but not biologically realistic</h2>
+    <p class="lead">Current canine reproduction literature says most female dogs cycle every 5–11 months, commonly around 6–7 months, with substantial breed and individual variation. Some breeds cycle only once yearly; small breeds may cycle more often. Puberty can begin anywhere from 6 to 24 months, and advancing age lengthens interoestrous intervals.</p>
+
+    <div class="grid-2" style="margin-top:30px">
+      <div class="card">
+        <h3>The arithmetic, corrected</h3>
+        <p>Using a realistic 7-month average interval: <b style="color:var(--text)">150 females × 12/7 ≈ 257 heats per year</b>, or about <b style="color:var(--accent)">21.4 heats per month</b>.</p>
+        <p>Against that benchmark, your current 12–18 heats/month means you're running at roughly <b style="color:var(--text)">56–84%</b> of expected observed heats — a real performance gap, but a more honest one than 50–75% against an idealised six-month ceiling.</p>
+      </div>
+      <div class="card">
+        <h3>Where the gains actually are</h3>
+        <p>The biggest remaining gains likely come from:</p>
+        <ul class="key-list">
+          <li>Finding heats you are missing (silent cycles & under-detection)</li>
+          <li>Auditing which females are biologically unlikely to cycle on a six-month schedule</li>
+          <li>Moving from ingredient-based feeding to <b>nutrient-assayed</b> reproductive feeding</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <h3>The core insight</h3>
+      <p style="margin-bottom:0">Your missing heats are unlikely to be caused by one "magic deficiency." In a kennel your size, the literature points to a <b style="color:var(--text)">layered problem</b>: silent heats and under-detection, age and breed structure, dietary formulation uncertainty despite good ingredients, hidden reproductive pathology, and tropical environmental stressors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section id="calculator">
+  <div class="wrap reveal">
+    <span class="section-tag">Interactive Benchmark</span>
+    <h2>Calculate your realistic expected heat rate</h2>
+    <p class="lead">Adjust the sliders to see how herd size, average cycle interval, and your observed rate change the picture.</p>
+
+    <div class="grid-2" style="margin-top:30px; align-items:start">
+      <div class="calc">
+        <div class="calc-row">
+          <label>Breeding females</label>
+          <input type="range" id="females" min="50" max="300" value="150" step="5">
+          <span class="calc-val" id="females-val">150</span>
+        </div>
+        <div class="calc-row">
+          <label>Avg interval (months)</label>
+          <input type="range" id="interval" min="5" max="12" value="7" step="0.5">
+          <span class="calc-val" id="interval-val">7.0</span>
+        </div>
+        <div class="calc-row">
+          <label>Observed heats / month</label>
+          <input type="range" id="observed" min="5" max="30" value="15" step="1">
+          <span class="calc-val" id="observed-val">15</span>
+        </div>
+
+        <div class="calc-result">
+          <div class="big" id="expected-out">21.4</div>
+          <div class="sub">expected heats per month</div>
+          <div class="calc-note" id="annual-note">≈ 257 heats per year</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Performance vs expectation</h3>
+        <div class="gauge-wrap">
+          <svg width="220" height="130" viewBox="0 0 220 130">
+            <path d="M20 120 A90 90 0 0 1 200 120" fill="none" stroke="#2a3744" stroke-width="18" stroke-linecap="round"/>
+            <path id="gauge-arc" d="M20 120 A90 90 0 0 1 200 120" fill="none" stroke="url(#gg)" stroke-width="18" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" style="transition:stroke-dashoffset 0.5s"/>
+            <defs>
+              <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f06b6b"/>
+                <stop offset="50%" stop-color="#f0a44a"/>
+                <stop offset="100%" stop-color="#4dd4ac"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="gauge-pct" id="gauge-pct">70%</div>
+          <div class="gauge-label" id="gauge-text">of realistic expected heats observed</div>
+        </div>
+        <p style="margin-top:16px; font-size:0.88rem;">A stable 25 visible heats/month is unlikely in a mixed-breed tropical kennel unless the population skews small-to-medium, prime-age, short-interval — with extremely tight detection.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGE BANDS -->
+<section id="age">
+  <div class="wrap reveal">
+    <span class="section-tag">Age-Band Expectations</span>
+    <h2>Practical heat expectations by age</h2>
+    <p class="lead">Working estimates for kennel planning — not rigid laws. Small breeds tend to sit above these bands; giant or seasonally influenced breeds sit below. Hover any band for the driver.</p>
+
+    <div class="grid-3" style="margin-top:30px" id="age-grid"></div>
+  </div>
+</section>
+
+<!-- WHAT'S FIXED -->
+<section id="fixed">
+  <div class="wrap reveal">
+    <span class="section-tag">Diagnosis</span>
+    <h2>What your optimisation fixed — and what it didn't</h2>
+    <div class="grid-2" style="margin-top:30px">
+      <div class="card" style="border-left:4px solid var(--good)">
+        <h3 style="color:var(--good)">✓ Likely fixed</h3>
+        <p>A long daily photoperiod, additional fat, rich animal protein, egg, exercise, and a reproductive multivitamin improve general metabolic readiness. Direct canine evidence shows diets richer in protein, fat and essential fatty acids can improve estrous expression, follicle numbers, resorption rate and litter size.</p>
+        <p style="margin-bottom:0"><b style="color:var(--text)">That likely explains the rise from 7–12 to 12–18 heats per month.</b></p>
+      </div>
+      <div class="card" style="border-left:4px solid var(--warn)">
+        <h3 style="color:var(--warn)">⚠ Probably not fixed</h3>
+        <p><b style="color:var(--text)">Ingredient-rich is not the same as nutrient-balanced.</b> A ration can't be judged from percentages of salmon, by-products, rice, soy, egg, fat and pork alone. It must be analysed <i>as fed</i>, on a dry-matter and kcal basis against AAFCO/FEDIAF reproductive targets.</p>
+        <p style="margin-bottom:0">The biggest nutritional gap is the <b style="color:var(--warn)">absence of a measured nutrient audit</b> tied to reproductive benchmarks.</p>
+      </div>
+    </div>
+
+    <div class="grid-3" style="margin-top:24px">
+      <div class="card">
+        <h3 style="font-size:1.05rem">Vitamin E demand</h3>
+        <p style="font-size:0.9rem;margin-bottom:0">Fish-heavy diets raise vitamin E need. Both FEDIAF and AAFCO warn that higher polyunsaturated fat — especially fish oil — requires more vitamin E.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.05rem">Trace-element antagonism</h3>
+        <p style="font-size:0.9rem;margin-bottom:0">Phytic acid in cereals & legumes reduces trace-element bioavailability, and high levels of some minerals suppress others — relevant with daily soy by-product.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.05rem">Batch variability</h3>
+        <p style="font-size:0.9rem;margin-bottom:0">Organ-rich by-product streams are valuable but batch-variable — hidden swings in vitamin A, copper, iodine, calcium and phosphorus are plausible unless chemically assayed.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px; border-color:var(--accent-3); background:linear-gradient(135deg, rgba(240,164,74,0.1), rgba(240,107,107,0.05))">
+      <h3 style="color:var(--accent-3)">Lighting: already near the ceiling</h3>
+      <p style="margin-bottom:0">Dogs are generally non-seasonal breeders. Tropical studies show only non-significant seasonal tendencies, and artificial-light manipulation plays only a minor role in oestrus periodicity. Once you have a stable long-day schedule, additional gains from blue-light tuning or chasing a lux number are <b style="color:var(--text)">modest</b> compared with diet auditing, pathology screening, and heat detection.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FACTORS -->
+<section id="factors">
+  <div class="wrap reveal">
+    <span class="section-tag">Master Factor Table</span>
+    <h2>20 factors, scored & ranked</h2>
+    <p class="lead">A practical synthesis of the literature applied to a 150-female Singapore kennel. Improvement estimates are non-additive — read them as plausible lift if that factor is the bottleneck. Click any factor to expand its full scoring.</p>
+
+    <div class="table-controls" style="margin-top:24px">
+      <input type="text" id="factor-search" placeholder="🔍 Search factors…">
+      <button class="sort-btn active" data-sort="priority">Priority</button>
+      <button class="sort-btn" data-sort="impact">Impact</button>
+      <button class="sort-btn" data-sort="evidence">Evidence</button>
+      <button class="sort-btn" data-sort="ease">Ease</button>
+    </div>
+
+    <div class="factor-list" id="factor-list"></div>
+  </div>
+</section>
+
+<!-- MISSING HEATS -->
+<section id="missing">
+  <div class="wrap reveal">
+    <span class="section-tag">Why You're Missing Heats</span>
+    <h2>A stacked deficit, not a single master cause</h2>
+    <p class="lead">Against the realistic benchmark of ~21–22 observed heats/month, the missing heats likely allocate as below. These are informed inferences from the literature, not a measured dataset from your kennel.</p>
+
+    <div class="card" style="margin-top:30px">
+      <div class="donut-flex">
+        <div style="position:relative">
+          <svg width="240" height="240" viewBox="0 0 240 240" id="donut"></svg>
+          <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center">
+            <div style="font-size:1.6rem;font-weight:800;color:var(--text)">100%</div>
+            <div style="font-size:0.75rem;color:var(--text-dim)">missing heats</div>
+          </div>
+        </div>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px">
+      <h3>The concrete picture</h3>
+      <p style="margin-bottom:0">If your current working average is ~15 heats/month, roughly <b style="color:var(--text)">1–3 heats/month may already be happening but going unrecognised</b>, another 1–3 may be trapped in nutritional formulation or age-structure issues, and the remainder distributed across environment, disease and management. The first job isn't "push more females to cycle" — it's to <b style="color:var(--accent)">separate true anoestrus from unobserved or biologically delayed cycling.</b></p>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px">
+      <div class="card">
+        <h3>Realistic targets</h3>
+        <div class="target-bars">
+          <div class="tbar-row">
+            <div class="tbar-label"><span>Current</span><span>~15/mo</span></div>
+            <div class="tbar-track"><div class="tbar-fill" data-w="50" style="background:var(--text-dim)">15</div></div>
+          </div>
+          <div class="tbar-row">
+            <div class="tbar-label"><span>3–6 months (high-priority fixes)</span><span>17–21/mo</span></div>
+            <div class="tbar-track"><div class="tbar-fill" data-w="70" style="background:var(--accent-3)">17–21</div></div>
+          </div>
+          <div class="tbar-row">
+            <div class="tbar-label"><span>12–24 months (+ structure rebalance)</span><span>19–23/mo</span></div>
+            <div class="tbar-track"><div class="tbar-fill" data-w="83" style="background:var(--accent)">19–23</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Emerging strategies: sobering, not exciting</h3>
+        <p>Melatonin implants did not show useful control of cyclicity in a recent pilot study. The microbiome is an interesting research frontier, but current canine evidence is far too thin to rank probiotics or microbiome manipulation ahead of nutrient assay, silent-heat detection, thyroid work-up, imaging, or environmental control.</p>
+        <p style="margin-bottom:0; font-size:0.88rem; color:var(--text-dim)">Don't chase folklore before fixing the fundamentals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="wrap reveal">
+    <span class="section-tag">ROI Roadmap</span>
+    <h2>Treat it as a data, detection & diagnosis problem</h2>
+    <p class="lead">The highest-yield sequence is unlikely to be glamorous, but it is very likely to work.</p>
+
+    <div class="timeline" style="margin-top:36px" id="timeline"></div>
+
+    <div class="callout" style="margin-top:20px">
+      <h3>The shortest possible list — do these first</h3>
+      <ul class="key-list">
+        <li><b style="color:var(--text)">Audit the ration chemically</b> (as-fed, dry-matter & kcal basis)</li>
+        <li><b style="color:var(--text)">Build a per-dog cycle forecast system</b> with predicted due dates</li>
+        <li><b style="color:var(--text)">Work up the overdue females</b> with a reproductive veterinarian</li>
+      </ul>
+      <p style="margin-top:14px; margin-bottom:0">Do these <i>before</i> chasing more fat, more pork, light-spectrum tweaks, melatonin, probiotics, or breeder folklore about pheromones. That ordering is the clearest message the literature sends.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--text-soft)">Canine Oestrus Frequency Analysis</b> — Large Singapore Breeding Kennel</p>
+    <div class="disclaimer">
+      This is an evidence-based synthesis for kennel planning, not veterinary advice for any individual animal. Scores and improvement estimates are informed inferences from current canine reproduction literature (VCA, ScienceDirect reviews, FEDIAF, AAFCO, UC Davis nutrition research, tropical reproduction studies), not a directly measured dataset from a specific kennel. Always work with a reproduction-focused veterinarian and a boarded veterinary nutritionist for clinical and dietary decisions.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ DATA ============ */
+const ageBands = [
+  { range: '< 1 year', heats: '0–1', driver: 'Many females, especially larger breeds, are still prepubertal' },
+  { range: '1–2 years', heats: '1–2', driver: 'First cycles often irregular; silent or missed first heats are common' },
+  { range: '2–4 years', heats: '1.7–2.2', driver: 'Prime cycling years in many breeds' },
+  { range: '4–6 years', heats: '1.5–2.0', driver: 'Often still productive, but irregularity begins in some lines' },
+  { range: '6–8 years', heats: '1.2–1.8', driver: 'Longer intervals and occult pathology become more common' },
+  { range: '> 8 years', heats: '0.8–1.5', driver: 'Some still cycle, but irregularity & reproductive disease risk rise sharply' }
+];
+
+const factors = [
+  { rank:1, title:'Lab-assayed reproductive diet formulation (not ingredient-based feeding alone)', evidence:90, impact:85, ease:50, cost:75, risk:10, imp:'+5–15%', priority:90, prio:'Very high' },
+  { rank:2, title:'Silent heats & under-detection (cytology + progesterone uncover many)', evidence:85, impact:80, ease:70, cost:90, risk:10, imp:'+5–15%', priority:88, prio:'Very high' },
+  { rank:3, title:'Per-dog cycle records & forecast-based monitoring of due dates', evidence:80, impact:75, ease:85, cost:95, risk:5, imp:'+3–10%', priority:87, prio:'Very high' },
+  { rank:4, title:'Age-structure audit & age-based retention/retirement', evidence:90, impact:75, ease:65, cost:75, risk:20, imp:'+4–12%', priority:84, prio:'Very high' },
+  { rank:5, title:'Routine female breeding-soundness exams (history, cytology, imaging)', evidence:88, impact:75, ease:55, cost:60, risk:10, imp:'+4–10%', priority:84, prio:'Very high' },
+  { rank:6, title:'Trace-mineral & iodine bioavailability control (Zn, Se, Cu, Mn, I, Fe)', evidence:80, impact:70, ease:60, cost:80, risk:15, imp:'+3–10%', priority:83, prio:'High' },
+  { rank:7, title:'Vitamin E & fatty-acid balance (recalculate for fish-heavy diets)', evidence:75, impact:65, ease:70, cost:80, risk:10, imp:'+2–8%', priority:81, prio:'High' },
+  { rank:8, title:'Individual body condition score & weight-trajectory control', evidence:75, impact:60, ease:80, cost:90, risk:5, imp:'+2–8%', priority:80, prio:'High' },
+  { rank:9, title:'Endocrine screening (thyroid first; cortisol/adrenal if signs)', evidence:75, impact:60, ease:65, cost:65, risk:10, imp:'+2–8%', priority:78, prio:'High' },
+  { rank:10, title:'Calcium:phosphorus & vitamin A/D control (eggshell/organ-heavy rations)', evidence:78, impact:60, ease:55, cost:75, risk:20, imp:'+2–7%', priority:77, prio:'High' },
+  { rank:11, title:'Heat, humidity, ventilation & ammonia control at dog level', evidence:70, impact:65, ease:55, cost:60, risk:10, imp:'+2–8%', priority:77, prio:'High' },
+  { rank:12, title:'Breed/line selection & inbreeding control', evidence:85, impact:70, ease:35, cost:60, risk:25, imp:'+3–10%', priority:76, prio:'High' },
+  { rank:13, title:'Social stress, crowding, noise & handler consistency', evidence:65, impact:55, ease:60, cost:85, risk:10, imp:'+2–6%', priority:75, prio:'Medium-high' },
+  { rank:14, title:'Parasite & chronic-inflammatory disease surveillance', evidence:70, impact:50, ease:70, cost:80, risk:10, imp:'+1–5%', priority:74, prio:'Medium-high' },
+  { rank:15, title:'Uterine disease screening (CEH, pyometra, chronic change)', evidence:90, impact:60, ease:45, cost:50, risk:35, imp:'+1–7%', priority:72, prio:'Medium' },
+  { rank:16, title:'Infectious-disease screening incl. Brucella canis', evidence:90, impact:40, ease:60, cost:70, risk:10, imp:'+0–4%', priority:70, prio:'Medium' },
+  { rank:17, title:'Vet-guided oestrus induction (only after diagnosed true anoestrus)', evidence:80, impact:70, ease:35, cost:45, risk:45, imp:'+2–10%', priority:68, prio:'Medium' },
+  { rank:18, title:'Ovarian pathology screening (cysts, ovulatory failure, anovulatory)', evidence:80, impact:55, ease:45, cost:50, risk:40, imp:'+1–6%', priority:67, prio:'Medium' },
+  { rank:19, title:'Male exposure / pheromone management ("dormitory effect")', evidence:45, impact:35, ease:85, cost:95, risk:5, imp:'+0–4%', priority:58, prio:'Low-medium' },
+  { rank:20, title:'Light intensity/spectrum audit beyond 14-hr photoperiod', evidence:35, impact:20, ease:70, cost:70, risk:5, imp:'+0–2%', priority:36, prio:'Low' }
+];
+
+const allocation = [
+  { name:'Silent heats & under-detection', pct:22, color:'#4dd4ac', why:'Common in large populations; detection improves with cytology/progesterone' },
+  { name:'Nutritional formulation & bioavailability', pct:22, color:'#5b9dff', why:'Diet looks rich, but reproductive micronutrient delivery is unverified' },
+  { name:'Genetics & breed/line variance', pct:12, color:'#f0a44a', why:'Breed interval differences and inbreeding effects are real, under-selected' },
+  { name:'Disease', pct:12, color:'#f06b6b', why:'Ovarian, uterine, infectious & systemic disease in a subset of females' },
+  { name:'Age structure', pct:12, color:'#a78bfa', why:'Prepubertal, peri-prime and ageing females contribute unequally' },
+  { name:'Environmental issues', pct:10, color:'#48c5d6', why:"Singapore's chronic heat-humidity load depresses sensitive females" },
+  { name:'Management factors', pct:10, color:'#e879c0', why:'Records, staffing, social housing, crowding & workflow shape output' }
+];
+
+const roadmap = [
+  { phase:'Immediate', cls:'', items:[
+    { what:'Build a per-dog cycle dashboard', why:'DOB, breed, line, last heat, predicted next window, BCS, bodyweight, parity & heat-intensity notes. Start daily checks on predicted females + cytology/progesterone for overdue ones.', success:'Within 30 days, identify which females are truly overdue vs simply subtle' },
+    { what:'Send the ration for full nutrient analysis', why:'As-fed, dry-matter & kcal basis: protein, fat, linoleic acid, EPA/DHA, Ca, P, Na, Mg, Zn, Cu, Mn, Se, I, Fe, vitamins A/D/E, choline.', success:'End with a list of actual nutrient gaps, not guesses' },
+    { what:'Score BCS & bodyweight on every female', why:'Reproduction depends on individual condition, not average feeding intention.', success:'Know exactly how many females sit outside target condition' }
+  ]},
+  { phase:'Short term', cls:'blue', items:[
+    { what:'Engage a boarded veterinary nutritionist', why:'Rebuild the ration to AAFCO/FEDIAF reproductive targets using preferred ingredients where feasible. This is where your biggest nutritional return likely sits.', success:'Better heat expression, more consistent condition, fewer blind spots' },
+    { what:'Run a targeted infertility screen', why:'On non-cyclers, irregular cyclers & females >4–5 yrs: CBC, chemistry, urinalysis, faecal, thyroid panel, history review, ultrasound, cytology, Brucella.', success:'Overdue group splits into silent heats, age/breed expectation, manageable disease, or true anoestrus' },
+    { what:'Start environment logging at dog height', why:'Day/night temperature, humidity, airflow, ammonia/CO₂ where possible. Singapore humidity is a year-round stressor.', success:'Correlate poorer-cycling pens/blocks with actual environmental data' }
+  ]},
+  { phase:'Medium term', cls:'orange', items:[
+    { what:'Tighten housing & stress management', why:'Reduce crowding, stabilise staff routines, cut chronic noise, review group-housing stress, avoid high-intensity exercise in heat.', success:'Less behavioural stress; smaller "mysteriously late" subgroup' },
+    { what:'Introduce a teaser-male exposure routine (secondary tool)', why:'The canine male effect may help some females, but won\'t rescue poor detection or imbalanced nutrition.', success:'Small improvement at best — only after major levers addressed' },
+    { what:'Vet-supervised oestrus induction (confirmed anoestrus only)', why:'Pharmacologic induction is useful in selected dogs, not a substitute for diagnosis.', success:'Gains appear in the targeted subgroup, not across the kennel' }
+  ]},
+  { phase:'Long term', cls:'', items:[
+    { what:'Select replacements from shorter, regular-interval lines', why:'Lower pathology incidence, stronger reproductive histories; retire long-interval, repeatedly-silent or pathology-prone lines earlier.', success:'Monthly average becomes less fragile, less dependent on intervention' }
+  ]}
+];
+
+/* ============ RENDER ============ */
+// Age bands
+document.getElementById('age-grid').innerHTML = ageBands.map(b => `
+  <div class="age-band">
+    <div class="range">${b.range}</div>
+    <div class="heats">${b.heats}<span style="font-size:0.85rem;font-weight:500;color:var(--text-dim)"> heats/yr</span></div>
+    <div class="driver">${b.driver}</div>
+  </div>`).join('');
+
+// Score color helper
+function scoreColor(v){ if(v>=75) return '#4dd4ac'; if(v>=55) return '#f0a44a'; return '#f06b6b'; }
+function prioColor(p){
+  if(p.includes('Very high')) return ['#4dd4ac','#06231b'];
+  if(p==='High') return ['#5b9dff','#fff'];
+  if(p.includes('Medium-high')) return ['#48c5d6','#06231b'];
+  if(p==='Medium') return ['#f0a44a','#06231b'];
+  return ['#f06b6b','#fff'];
+}
+
+// Factors
+const factorList = document.getElementById('factor-list');
+function renderFactors(data){
+  factorList.innerHTML = data.map(f => {
+    const [pc,ptc] = prioColor(f.prio);
+    return `
+    <div class="factor" data-title="${f.title.toLowerCase()}">
+      <div class="factor-head">
+        <div class="factor-rank" style="color:${scoreColor(f.priority)}">${f.rank}</div>
+        <div class="factor-title">${f.title}</div>
+        <div class="factor-score">
+          <div class="num" style="color:${scoreColor(f.priority)}">${f.priority}</div>
+          <div class="lbl">Priority</div>
+        </div>
+        <span class="prio-badge" style="background:${pc};color:${ptc}">${f.prio}</span>
+        <svg class="factor-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="factor-body">
+        <div class="metrics">
+          ${metric('Evidence',f.evidence)}
+          ${metric('Impact',f.impact)}
+          ${metric('Ease',f.ease)}
+          ${metric('Cost Eff.',f.cost)}
+          ${metric('Risk',f.risk,true)}
+        </div>
+        <div class="improvement">Estimated heat-rate improvement: <b>${f.imp}</b></div>
+      </div>
+    </div>`;
+  }).join('');
+  attachFactorEvents();
+}
+function metric(name,v,isRisk){
+  const col = isRisk ? (v>=30?'#f06b6b':v>=15?'#f0a44a':'#4dd4ac') : scoreColor(v);
+  return `<div class="metric">
+    <div class="metric-top"><span class="name">${name}</span><span class="v">${v}</span></div>
+    <div class="bar"><span data-w="${v}" style="background:${col}"></span></div>
+  </div>`;
+}
+function attachFactorEvents(){
+  document.querySelectorAll('.factor-head').forEach(h => {
+    h.addEventListener('click', () => {
+      const f = h.parentElement;
+      f.classList.toggle('open');
+      if(f.classList.contains('open')){
+        f.querySelectorAll('.bar span').forEach(s => s.style.width = s.dataset.w + '%');
+      }
+    });
+  });
+}
+renderFactors(factors);
+
+// Sort buttons
+document.querySelectorAll('.sort-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.sort-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const key = btn.dataset.sort;
+    const sorted = [...factors].sort((a,b)=> key==='priority'? b.priority-a.priority : b[key]-a[key]);
+    renderFactors(sorted);
+  });
+});
+// Search
+document.getElementById('factor-search').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  document.querySelectorAll('.factor').forEach(f => {
+    f.style.display = f.dataset.title.includes(q) ? '' : 'none';
+  });
+});
+
+// Donut chart
+const donut = document.getElementById('donut');
+const legend = document.getElementById('donut-legend');
+let cumulative = 0;
+const R = 90, C = 2*Math.PI*R, cx=120, cy=120;
+allocation.forEach((a,i) => {
+  const frac = a.pct/100;
+  const dash = frac*C;
+  const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  circle.setAttribute('cx',cx); circle.setAttribute('cy',cy); circle.setAttribute('r',R);
+  circle.setAttribute('fill','none');
+  circle.setAttribute('stroke',a.color);
+  circle.setAttribute('stroke-width','30');
+  circle.setAttribute('stroke-dasharray',`0 ${C}`);
+  circle.setAttribute('transform',`rotate(-90 ${cx} ${cy})`);
+  circle.style.transition = 'stroke-dasharray 1s ease';
+  circle.dataset.dash = `${dash} ${C-dash}`;
+  circle.dataset.offset = cumulative;
+  circle.setAttribute('stroke-dashoffset', -cumulative);
+  circle.dataset.idx = i;
+  donut.appendChild(circle);
+  cumulative += dash;
+
+  const item = document.createElement('div');
+  item.className = 'legend-item';
+  item.innerHTML = `<span class="legend-swatch" style="background:${a.color}"></span>
+    <span>${a.name}<br><span style="font-size:0.78rem;color:var(--text-dim)">${a.why}</span></span>
+    <span class="pct">${a.pct}%</span>`;
+  item.addEventListener('mouseenter',()=>{ circle.setAttribute('stroke-width','38'); });
+  item.addEventListener('mouseleave',()=>{ circle.setAttribute('stroke-width','30'); });
+  legend.appendChild(item);
+});
+function animateDonut(){
+  donut.querySelectorAll('circle').forEach(c => c.setAttribute('stroke-dasharray', c.dataset.dash));
+}
+
+// Calculator
+const fEl=document.getElementById('females'), iEl=document.getElementById('interval'), oEl=document.getElementById('observed');
+function updateCalc(){
+  const F=+fEl.value, I=+iEl.value, O=+oEl.value;
+  document.getElementById('females-val').textContent=F;
+  document.getElementById('interval-val').textContent=I.toFixed(1);
+  document.getElementById('observed-val').textContent=O;
+  const annual = F*12/I;
+  const monthly = annual/12;
+  document.getElementById('expected-out').textContent = monthly.toFixed(1);
+  document.getElementById('annual-note').textContent = `≈ ${Math.round(annual)} heats per year`;
+  const pct = Math.min(100, Math.round(O/monthly*100));
+  document.getElementById('gauge-pct').textContent = pct + '%';
+  const arc = document.getElementById('gauge-arc');
+  arc.style.strokeDashoffset = 283 - (283 * Math.min(pct,100)/100);
+}
+[fEl,iEl,oEl].forEach(el => el.addEventListener('input', updateCalc));
+updateCalc();
+
+// Timeline
+document.getElementById('timeline').innerHTML = roadmap.map((p,i) => `
+  <div class="phase-group">
+    <div class="phase-header">
+      <div class="phase-marker ${p.cls}">${i+1}</div>
+      <div class="phase-title">${p.phase}</div>
+    </div>
+    ${p.items.map(it => `
+      <div class="roadmap-item">
+        <div class="what">${it.what}</div>
+        <div class="why">${it.why}</div>
+        <div class="success"><b>Success:</b> ${it.success}</div>
+      </div>`).join('')}
+  </div>`).join('');
+
+/* ============ SCROLL / UI ============ */
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop)/(h.scrollHeight - h.clientHeight)*100;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in');
+      if(e.target.querySelector('#donut')) animateDonut();
+      e.target.querySelectorAll('.tbar-fill').forEach(b => b.style.width = b.dataset.w + '%');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Nav active state
+const sections = document.querySelectorAll('section, header');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur='';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop-120) cur = s.id; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href')==='#'+cur));
+});
+
+// Mobile menu
+document.querySelector('.nav-toggle').addEventListener('click', () => {
+  document.querySelector('.nav-links').classList.toggle('show');
+});
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+  document.querySelector('.nav-links').classList.remove('show');
+}));
+</script>
+</body>
+</html>
